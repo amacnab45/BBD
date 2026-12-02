@@ -1,7 +1,7 @@
 ---
 title: "BBD Metagenome: Gene Annotation"
-author: "Your Name"
-date: "`r Sys.Date()`"
+author: "Alex Macnab"
+date: "`r Sys.Date(02/12/2026)`"
 output:
   github_document:
     html_preview: false
@@ -17,9 +17,50 @@ knitr::opts_hooks$set(engine = function(options) {
 })
 ```
 
+
+```{bash}
+
+Results 
+Summarise your metagenome assembly of black band disease. How good is the assembly? Thanks about the metrics you have learned throughout the module to report on this.
+
+The metagenomic assembly present genome bins in varying quality presented using CheckM. Two genome bins contig_133 & metabat.28 should high completeness (97.62% and 97.56%) and low contamination scores of 1.64% & 0.67%. This represent two almost complete microbial genomes. Using flye assembly information on the largest contig  was circular and revealed (Contig_133) with 4,706,700 bp overal 66.69MB & 7,963 contigs total. With this amount of contigs could display a sign of fragmentation with most of the genome bins not having high completeness overall affecting the quality of the assembly. This more of an indication of the composition with cyanobacteria, suflate reducing/ oxidation bacteria rather then a fully complete metagenomic assembly of the black band disease.
+
+Black Band Disease is comprised of my compoments all from the domain of Bacterium. The largest component of the assembly is Metabat.28 with 5838699 bp. Roseofilum reptotaenium often labelled as coral killer.
+
+
+A brief summary of the results of prokka and minpath annotation on this assembly. How many genes were identified by Prokka? Of these how many were assigned an EC number?
+
+Minpath metabolic pathways for Metabat.28 most prominent bacteria genome present revealed 13 completed pathways out of 20. This suggest minimal effort for minpath to create these pathways. Important to note incidication of Oxygenic photosythesis can suggest photosynthesis properties. Individually prokka identified 1386 EC contentions and CDS of 5521.In Roseofilum 13 out 15 families or 86.7% detection of oxygenic photosynthesis with sulfur metabolism displayed.  
+In total 21470 genes were identified by Prokka out of those 5575 were assigned an EC number. 
+
+
+
+```
+
+
+
+```{bash}
+#Changes the directory into prokka
+cd ~/bbd-metagenome/prokka
+
+#Checking bins 
+cat ../checkm/bbd_topbins.txt
+
+# Chosen bi. with largest contig
+bin=metabat.28
+prokka --cpus 2 --outdir $bin --prefix $bin  ../metabat/bins_bbd/${bin}.fa
+
+#Lists files 
+ls metabat.5
+
+#Creation of shell script  run_prokka.sh
+#Sbatch applied
+
+
+
+```
+
 <!--
 Explain what this step does and why, and copy each command you ran into a
 bash chunk. R chunks run from the top of the repository.
 -->
-
-Gene prediction and annotation of the most complete bins with Prokka. Commands for this step were run in `prokka/`.

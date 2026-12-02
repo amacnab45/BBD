@@ -1,0 +1,88 @@
+---
+title: "BBD Metagenome: Binning"
+author: "Your Name"
+date: "`r Sys.Date()`"
+output:
+  github_document:
+    html_preview: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+# Bash chunks are a record of commands you ran in the Terminal. Knitting shows
+# them but doesn't run them again.
+knitr::opts_hooks$set(engine = function(options) {
+  if (options$engine == "bash") options$eval <- FALSE
+  options
+})
+```
+ 
+ 
+ 
+```{bash}
+# Metabat creates bins for contig matching 
+
+#Changes directory to metabat
+cd ~/bbd-metagenome/metabat
+
+#Extract depth information
+cat ../flye/bbd/assembly_info.txt  | grep -v '#' | awk '{OFS="\t";print $1,$3}' > depths_bbd.txt
+
+# Reshuffles contig based on depth
+cat depths_bbd.txt | awk '{print $1}' | xargs samtools faidx ../flye/bbd/assembly.fasta > assembly_bbd_ordered.fasta
+
+#Runs the metabat
+
+metabat2 -i assembly_bbd_ordered.fasta -a depths_bbd.txt --cvExt -o bins_bbd/metabat --seed 5
+
+
+
+
+```
+ 
+ 
+ 
+ 
+ 
+ 
+  Bin Id                Marker lineage            # genomes   # markers   # marker sets    0     1    2   3   4   5+   Completeness   Contamination   Strain heterogeneity  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  contig_133      o__Cytophagales (UID2936)           47         454           336         9    438   7   0   0   0       97.62            1.64              14.29          
+  metabat.28      p__Cyanobacteria (UID2189)          82         579           450         11   565   3   0   0   0       97.56            0.67               0.00          
+  metabat.1       o__Clostridiales (UID1120)         304         247           141        135   107   5   0   0   0       50.59            2.01               0.00          
+  metabat.63        k__Bacteria (UID3060)            138         338           246        230   108   0   0   0   0       30.28            0.00               0.00          
+  metabat.3          k__Bacteria (UID203)            5449        104            58         85    19   0   0   0   0       29.31            0.00               0.00          
+  metabat.7         s__algicola (UID2846)             47         571           303        422   146   3   0   0   0       28.86            0.58               0.00          
+  metabat.42        s__algicola (UID2846)             47         571           303        375   196   0   0   0   0       26.73            0.00               0.00          
+
+
+#printing the bin id 
+5{print $1}'
+contig_133
+metabat.28
+metabat.1
+metabat.63
+metabat.3
+metabat.7
+metabat.42
+metabat.62
+metabat.64
+metabat.25
+metabat.29
+metabat.14
+metabat.65
+metabat.51
+metabat.41
+
+
+
+
+
+
+jd176755@rstudio26:~/BBD/checkm$ 
+<!--
+Explain what this step does and why, and copy each command you ran into a
+bash chunk. R chunks run from the top of the repository.
+-->
+
+Binning of the assembled contigs into genomes with MetaBAT 2. Commands for this step were run in `metabat/`.

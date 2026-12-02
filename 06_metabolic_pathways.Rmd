@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Metabolic Pathways"
-author: "Your Name"
+author: "Alex Macnab"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -17,9 +17,141 @@ knitr::opts_hooks$set(engine = function(options) {
 })
 ```
 
+```{bash}
+Discussion
+Comment on the quality of your assembly compared with previously published results using Illumina data from Sato et al. Can you identify bins representing key bacterial taxa that are found in both assemblies? 
+
+
+Checkm revealed a variable genomic assembly with two bins reaching 97% completeness across Black band metagemonic assembly.The other 15 bins showed incompleteness therefore effective the quality of the assembly. As for similar bins presenet into both studies was Cyanobacteria and the Sulfate-reducing bacteria falling under Deltaproteobacteria	and fDesulfovibrionales. Overall similairites can be drawn in terms of the general makeup of both sequences.  Comment any opposite or this that were different would be the references to Archaea which was not uncovered during the gtdbtk taxomonic breakdown. This display the complex nature of black band disease that it is a assortment of bacterium with not a specific assigned bacterium. Common bacteria being the cyanobacteria which performs photosyntehsis and a blueprint acting as a microbial mat and allow other bacteria to colonise onto the compromised coral tissue.
+
+
+
+Are there any highly complete bins in one assembly that do not have a clear match in the other assembly? For bins that match across assemblies how to the completeness and contamination statistics compare? 
+
+Comparing to previous literature Sato study creates 19 bins from the black band disease metagenomic assembly.Higher completeness is display additonally with 8 bins >60% with only two of this recent assembly matching Sato assembly.The two bins in this analysis does match both studies with Cyanobacteria and Cyptophagales both reaching relatively complete assembly. Reviewing the contamination between both assemblies reveals lower contamination in the current review with 7.4% contamination score in Cytophagales alternatively 1.64%. The difference in contamintation scores isnt outstanding however, it is relevent to note that this assembly had a higher contamiantion score therefore could be considered less viable. 
+
+
+
+Comment on the results of pathway analysis with minpath. Which bin contains most of the genes required for photosynthesis? Which bin or bins are most likely to be contributing to sulfate reduction?
+
+
+Prokka revealed several genes associated with sulfate reduction Meta.62 containing adenylylsulfate reductase subunit which drives sulfur metabolism causes the production of toxic hyrogen sulfide resulting in the breakdown of coral tissue. Another bin worth noting is Metabat.29 which shows sulfite reductase (dissimilatory-type subunit) Desulforegulaceae and other Sulfate-reducing bacteria importance respiring sulfur.
+Minpath on the other hand display sulfide oxidation pathways absent of SRB strictly photosythethic indications. 
+
+```
+
+
+
+
+
+
+
+
 <!--
 Explain what this step does and why, and copy each command you ran into a
 bash chunk. R chunks run from the top of the repository.
 -->
 
+#Checkm results 
+```text
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Bin Id                Marker lineage            # genomes   # markers   # marker sets    0     1    2   3   4   5+   Completeness   Contamination   Strain heterogeneity  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  contig_133      o__Cytophagales (UID2936)           47         454           336         9    438   7   0   0   0       97.62            1.64              14.29          
+  metabat.28      p__Cyanobacteria (UID2189)          82         579           450         11   565   3   0   0   0       97.56            0.67               0.00          
+  metabat.1       o__Clostridiales (UID1120)         304         247           141        135   107   5   0   0   0       50.59            2.01               0.00          
+  metabat.63        k__Bacteria (UID3060)            138         338           246        230   108   0   0   0   0       30.28            0.00               0.00          
+  metabat.3          k__Bacteria (UID203)            5449        104            58         85    19   0   0   0   0       29.31            0.00               0.00          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Metabolic pathways inferred from the Prokka annotations with MinPath. Commands for this step were run in `minpath/`.
+
+# The metabat.28.ec.report
+path PWY-7321 any n/a  naive 1  minpath 1  fam0  4  fam-found  2  name  ecdysteroid metabolism (arthropods)
+path PWY-5143 any n/a  naive 1  minpath 1  fam0  1  fam-found  1  name  long-chain fatty acid activation
+path PWY-5340 any n/a  naive 1  minpath 1  fam0  2  fam-found  2  name  sulfate activation for sulfonation
+path PWY-102 any n/a  naive 1  minpath 1  fam0  3  fam-found  1  name  gibberellin inactivation I (2beta-hydroxylation)
+path PWY-6477 any n/a  naive 1  minpath 0  fam0  3  fam-found  1  name  gibberellin inactivation II (methylation)
+path PWY-6546 any n/a  naive 1  minpath 0  fam0  4  fam-found  1  name  brassinosteroids inactivation
+path PWY-6297 any n/a  naive 1  minpath 1  fam0  1  fam-found  1  name  tuberonate glucoside biosynthesis
+path PWY-6303 any n/a  naive 1  minpath 1  fam0  2  fam-found  1  name  methyl indole-3-acetate interconversion
+path PWY-5083 any n/a  naive 1  minpath 0  fam0  3  fam-found  1  name  NAD(P)/NADPH interconversion
+path PWY-6972 any n/a  naive 1  minpath 1  fam0  3  fam-found  2  name  oleandomycin activation/inactivation
+
+Key words to focus on from metabat.28.report
+PWY-7321 ~ is the pathway identifier in the metacyc database
+Naive 1 ~ tells use at least one gene was found
+minpath 1  minpath operated and presented in the minimal set of pathways '0' indicates evidence is weak 
+
+fam0 4 four gene families are involved in the pathway
+
+fam-found2 2 gene families from pathway found in this genome
+
+name ecdysteriod metabolism (arthropods) - name of the pathway
+
+
+
+Gene prediction and annotation of the most complete bins with Prokka. Commands for this step were run in `prokka/`.
+
+Question 4.1
+
+How many bins contain at least one gene from this pathway?
+
+At least 5 bins have one or more gene assosiated photosytnethis light reaction pathways (PWY101)
+
+
+Which bin has all of the genes (ie a complete pathway)?
+Meta.bat.28 reveals 4 required enzyme families 
+
+For which bins does minpath keep the pathway (minpath 1)?
+
+Metabat.64
+Metabat.28
+
+Cross reference from gtdbtk
+metabat.28      d__Bacteria;p__Desulfobacterota;c__Desulfobacteria;o__Desulfobacterales;f__Desulforegulaceae;g__;s__    N/A     N/A     N/A    N/A      N/A     N/A     N/A     N/A     N/A     N/A     d__Bacteria;p__Desulfobacterota;c__Desulfobacteria;o__Desulfobacterales;f__Desulforegulaceae;g__;s__    taxonomic novelty determined using RED  classification based on placement in class-level tree   N/A     17.63   11      0.8269 N/A
+
+
+Question 4.2
+
+How many bins contain the pathway PWY-5360?
+1 
+
+metabat.63.ec.report:path PWY-5360 any n/a  naive 1  minpath 0  fam0  3  fam-found  1  name  superpathway of tetrathionate reduction (Salmonella typhimurium)
+
+What order (in a taxonomic sense) do these bins belong to? Are they in the same family?
+
+The bins applying taxonomic knowledge have multiple families with Desulforegulaceae representing the largest amount bins with 3. The other families were distributed evenly with one or two assigned bins for each family. Important in a taxonomic sense focusing on the Order to note for BBD is Cyanobacteriales, Desulfovibrionales, Desulfobacterales and Campylobacterales. Desulfovibrionales contain sulfate-reducing bacteria that can produce toxic hydrogen sulfide. While Campylobacterales is involved in the sulfur cycling and metabolism.
+
+
+
+
+A tibble: 10 × 2
+   family                      n
+   <chr>                   <int>
+ 1 f__Desulforegulaceae        3
+ 2 f__Arcobacteraceae          2
+ 3 f__Flavobacteriaceae        2
+ 4 f__Vallitaleaceae           2
+ 5 f__Acidaminobacteraceae     1
+ 6 f__Bernardetiaceae          1
+ 7 f__Desertifilaceae          1
+ 8 f__Desulfovibrionaceae      1
+ 9 f__Saprospiraceae           1
+10 f__Sulfurospirillaceae      1
+
+
+
+How strong is the evidence that these bins really have this pathway? Look at the fam-found and minpath columns.
+
+
+Metabat.63 found only 1 out 4 enzyme families assossiated with superpathway tetrathionate reducation while minpath did not support this pathway
+
+
+PWY-5360 ... minpath 0  fam0 3  fam-found 1
+
+
+
+
+
