@@ -1,0 +1,58 @@
+---
+title: "BBD Metagenome: Assembly"
+author: "Your Name"
+date: "`r Sys.Date()`"
+output:
+  github_document:
+    html_preview: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+# Bash chunks are a record of commands you ran in the Terminal. Knitting shows
+# them but doesn't run them again.
+knitr::opts_hooks$set(engine = function(options) {
+  if (options$engine == "bash") options$eval <- FALSE
+  options
+})
+```
+
+
+
+
+```{bash}
+
+# Changing directory to flye and creating symbolic link of bbd data
+cd ~/bbd-metagenome/flye
+ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz .
+
+
+# Shell script called run_flye_bbd.sh running fasta q
+#Sbatch used to submit the job 
+
+#Checks on the progress of the job 
+squeue
+
+#This check job finished and successful
+sacct -j XXX --format=JobID,State,MaxRSS,Elapsed
+
+#List file from the results
+ls -l bbd/assembly.fasta
+
+
+
+
+```
+
+
+JobID	State	MaxRSS	Elapsed
+439	COMPLETED		00:56:39
+439.batch	COMPLETED	12046356K	00:56:39
+
+
+<!--
+Explain what this step does and why, and copy each command you ran into a
+bash chunk. R chunks run from the top of the repository.
+-->
+
+Assembly of the BBD nanopore reads with Flye. Commands for this step were run in `flye/`.

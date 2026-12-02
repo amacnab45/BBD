@@ -1,0 +1,79 @@
+---
+title: "BBD Metagenome: Taxonomy"
+author: "Your Name"
+date: "`r Sys.Date()`"
+output:
+  github_document:
+    html_preview: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+# Bash chunks are a record of commands you ran in the Terminal. Knitting shows
+# them but doesn't run them again.
+knitr::opts_hooks$set(engine = function(options) {
+  if (options$engine == "bash") options$eval <- FALSE
+  options
+})
+```
+
+```{bash}
+Background
+
+Describe black band disease (BBD) and why we should care about it. 
+
+Black band disease (BBD) is a polymicrobial disease comprised of many different type of bacteria mainly dominated by photosynthetic cyanobacterium. It is regarded as one of the first coral disease described in literature (1973). The first detection accorded in Belize which is situated in Western Carribean was described forming a black band of healthy coral colonies. Report of its virulence is well documented with accounts spreading 5.7cm² per day with recording causing partial to complete mortality in a couple of weeks.In GBR 7% long term coral reef decline attributed to coral disease.The significant of BBD is that it effectily wipes an ecoystem if left unchecked with species decline reply apon these system in extreme case a whole trophic system to collapse due the removal of the foundational system. 
+
+
+What is known about the organisms that make up BBD? What taxonomic groups are represented and what do we know about their contribution to the metabolic processes in the BBD mat? 
+
+BBD has many organisms mixed together into a deadly cocktail from cyanobacteria, sulfate-reducing bacteria (Desulfovibrio), sulfide-oxidizing bacteria. Cyanobacteria is a leading member of BBD that is responsible as a primary producers and offer as a mat builder to other bacterias. Sulfate reducing bacteria or Desulfovibrionales & Desulfobacterales involved in sulfide production and the release as a product hydrogen sulfide which can inhibit corals mitochondrial respiration it considered the driver of BBD. Hetetrophs also present they degrade the coral material with sulfide oxidizing bacteria recycling the sulfide need to kill off the coral tissue.
+
+
+What are the gaps in our knowledge of BBD that could be addressed through an improved meta genome assembly? 
+
+The missing knowledge associated with BBD is that it is understood that Roseofilum reptotaenium is the engineer of this disease  causing anoxic and sulfidic conditions which lethal for coral species. However, Roseofilum is a microflora normally found in coral and in low levels BBD is completely absent. Therefore with the meta genomic assembly the findings would present the key to the trigger of Roseofilum into a regular part of coral species to a lethal killer. Another or multiple bacteria could be the catalysts for the cyanobacteria lethal nature. Breaking down the genomic code could reveal which other bacteria comprise the polymicrobial coral disease.
+
+
+```
+
+
+```{bash}
+
+#Moves the directory into gtdbtk
+cd ~/bbd-metagenome/gtdbtk
+
+# Creating a loop
+while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt
+
+#Creating an extension for metabat
+while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+
+#Creates a copy of the metabat 
+while read bin;do cp "../metabat/bins_bbd/${bin}.fa" genomes;done < ../checkm/bbd_topbins.txt
+
+#Lists all the files in genomes
+ls genomes
+
+#Shell script is created under run_gtdbtk.sh
+#Sbatch is used to start the job
+#Can use tail -f with slurm check on progress
+
+
+#Checking if the job produced the correct file
+ls -l out/gtdbtk.bac120.summary.tsv
+
+#Adds a summary onto the file 
+cp out/gtdbtk.bac120.summary.tsv .
+
+#Copies the premade results 
+cp /pvol/data/mg/bbd/gtdbtk/out/gtdbtk.bac120.summary.tsv .
+```
+
+
+<!--
+Explain what this step does and why, and copy each command you ran into a
+bash chunk. R chunks run from the top of the repository.
+-->
+
+Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
